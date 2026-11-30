@@ -9,6 +9,9 @@ name: Build unsigned iOS IPA
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: macos-15
@@ -62,12 +65,7 @@ jobs:
             exit 1
           fi
 
-          SCHEME=$(xcodebuild -list -workspace "$WORKSPACE" -json | python3 -c '
-          import json, sys
-          data = json.load(sys.stdin)
-          key = "workspace" if "workspace" in data else "project"
-          print(data[key]["schemes"][0])
-          ')
+          SCHEME=$(xcodebuild -list -workspace "$WORKSPACE" -json | python3 -c 'import json,sys; data=json.load(sys.stdin); key="workspace" if "workspace" in data else "project"; print(data[key]["schemes"][0])')
 
           echo "Workspace: $WORKSPACE"
           echo "Scheme:    $SCHEME"

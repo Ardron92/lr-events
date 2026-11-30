@@ -123,11 +123,8 @@ eas device:create
 
 Choose **Website** and send the generated URL/QR code to the testers. They open it
 on their iPhone, install the registration profile, and their UDID is added to your
-Apple account. Alternatively, add a UDID directly:
-
-```powershell
-eas device:create --udid 00008030-001A2B3C4D5E6F70
-```
+Apple account. You can also add a UDID manually in the Apple Developer portal under
+**Devices**.
 
 Only builds created **after** registration include the new device. On a brand-new
 Apple membership, Apple can take 24–72 hours to process a new device; retry the
@@ -149,11 +146,12 @@ eas build --platform ios --profile preview
 If you add devices later, run `eas device:create` and either rebuild or re-sign:
 
 ```powershell
-eas build:resign --platform ios --profile preview
+eas build:resign
 ```
 
-For non-interactive CI builds, add `--refresh-ad-hoc-provisioning-profile` so the
-profile device list is refreshed (EAS CLI 19.1+).
+The command prompts for the build and signing profile. For non-interactive CI
+builds, add `--refresh-ad-hoc-provisioning-profile` to `eas build` so the profile
+device list is refreshed (EAS CLI 19.1+).
 
 ### 5. Send the file or the link
 
@@ -181,6 +179,10 @@ profile device list is refreshed (EAS CLI 19.1+).
 Ad-hoc profiles last up to a year. Before they expire, rebuild/re-sign and send the
 new IPA. Apple's 100-device limit is per membership year; removing a device does
 not immediately free a slot.
+
+For every new build, bump `expo.version` and `expo.ios.buildNumber` in `app.json`
+(for example `1.0.1` / `"2"`). iOS uses the build number to recognise updates; if
+you keep it the same, an installed copy may not upgrade cleanly.
 
 ---
 

@@ -60,6 +60,7 @@ if (!manifestUrl.startsWith("https://")) {
 const name = args.title ?? appConfig.name ?? "LR Events";
 const bundleId = appConfig.ios?.bundleIdentifier;
 const version = appConfig.version ?? "1.0.0";
+const buildNumber = args["bundle-version"] ?? appConfig.ios?.buildNumber ?? "1";
 if (!bundleId) {
   console.error("app.json is missing expo.ios.bundleIdentifier.");
   process.exit(1);
@@ -95,7 +96,7 @@ const manifest = `<?xml version="1.0" encoding="UTF-8"?>
         <key>bundle-identifier</key>
         <string>${xmlEscape(bundleId)}</string>
         <key>bundle-version</key>
-        <string>${xmlEscape(version)}</string>
+        <string>${xmlEscape(buildNumber)}</string>
         <key>kind</key>
         <string>software</string>
         <key>title</key>
@@ -202,7 +203,7 @@ const html = `<!doctype html>
       <div class="radar">LR</div>
       <p class="kicker">ROMANIA ON VATSIM</p>
       <h1>${xmlEscape(name)}</h1>
-      <p class="version">Version ${xmlEscape(version)} · ${xmlEscape(bundleId)}</p>
+      <p class="version">Version ${xmlEscape(version)} (${xmlEscape(buildNumber)}) · ${xmlEscape(bundleId)}</p>
       <a class="button" href="${xmlEscape(installHref)}">INSTALL ON THIS IPHONE</a>
       <p class="note">
         <strong>Open this page in Safari on the iPhone.</strong> The iPhone must be
