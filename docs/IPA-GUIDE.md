@@ -184,6 +184,21 @@ For every new build, bump `expo.version` and `expo.ios.buildNumber` in `app.json
 (for example `1.0.1` / `"2"`). iOS uses the build number to recognise updates; if
 you keep it the same, an installed copy may not upgrade cleanly.
 
+### If you need more than 100 testers
+
+TestFlight is Apple's official beta channel and is **not** the public App Store.
+With a paid account it supports up to 10,000 external testers, but builds expire
+after 90 days and external testing goes through a beta review. Use it if you want
+a link that anyone can install without collecting UDIDs:
+
+```powershell
+eas build -p ios --profile production
+eas submit -p ios
+```
+
+Then add testers in App Store Connect → TestFlight. The app never has to be
+released publicly on the App Store.
+
 ---
 
 ## Why not "just send the IPA"?
