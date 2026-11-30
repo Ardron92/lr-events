@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>LR Events · iPhone preview</title>
+    <style>
+      html, body { margin: 0; background: #0b0f14; }
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 28px;
+        box-sizing: border-box;
+      }
+      .phone {
+        width: 412px;
+        height: 872px;
+        padding: 10px;
+        box-sizing: border-box;
+        border-radius: 54px;
+        background: linear-gradient(160deg, #2a2f36, #101318 40%, #1b2027);
+        box-shadow: 0 30px 80px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.08);
+        position: relative;
+      }
+      .screen {
+        width: 100%;
+        height: 100%;
+        border-radius: 44px;
+        overflow: hidden;
+        background: #040a12;
+        position: relative;
+      }
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+        background: #040a12;
+      }
+      .island {
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 110px;
+        height: 30px;
+        border-radius: 20px;
+        background: #05070a;
+        z-index: 2;
+        pointer-events: none;
+      }
+      .hint {
+        position: fixed;
+        left: 20px;
+        bottom: 16px;
+        color: #5b6b7e;
+        font: 11px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="phone">
+      <div class="screen">
+        <iframe src="/index.html" title="LR Events app"></iframe>
+        <div class="island"></div>
+      </div>
+    </div>
+    <div class="hint">390 × 844 · LR Events web preview</div>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "LR Events",
+    "slug": "lr-events",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "lrevents",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#050B14",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "ro.lrevents.app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "ro.lrevents.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#050B14"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 190,
+          "resizeMode": "contain",
+          "backgroundColor": "#050B14"
+        }
+      ]
+    ]
+  }
+}

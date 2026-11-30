@@ -1,0 +1,11 @@
+node_modules/
+.expo/
+dist/
+dist-ios/
+web-build/
+ota/
+*.log
+.DS_Store
+.env
+.env.local
+expo-env.d.ts
